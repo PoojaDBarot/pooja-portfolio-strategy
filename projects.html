@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -129,6 +129,75 @@
         </ol>
       </div>
     </section>
+    <section class="section" id="claude-code">
+      <div class="container">
+        <p class="kicker reveal">
+          <span class="kicker-label">Built with Claude Code</span>
+        </p>
+        <h2 class="reveal">Projects I built with Claude Code</h2>
+        <p class="lede reveal">
+          Each one started as a problem I wanted off my plate. I scoped the work, set the rules it has to follow,
+          and checked the output. Under every project I&rsquo;ve listed the skills it took and what I had to know to get it right.
+        </p>
+        <ul class="pill-list reveal">
+          <li>Automation design</li>
+          <li>Data pipelines in Python &amp; JavaScript</li>
+          <li>Public data &amp; APIs</li>
+          <li>Human-in-the-loop guardrails</li>
+          <li>Quality checks before anything ships</li>
+        </ul>
+        <ul class="agent-grid">
+          <li class="agent-card reveal">
+            <p class="agent-type">Agent</p>
+            <h3>Job Agent</h3>
+            <p class="agent-q">&ldquo;How do I apply early to the right companies without sending anything I haven&rsquo;t approved?&rdquo;</p>
+            <p>Scans public job boards (Greenhouse, Lever and Ashby), screens titles, location and years required, and checks each employer against USCIS H-1B filing data and E-Verify records. It drafts a one-page resume and cover letter from a fact file, then checks the PDF for length, format and banned phrasing. Nothing goes out until I approve it.</p>
+            <p class="agent-label">Skills shown</p>
+            <ul class="pill-list">
+              <li>Python</li>
+              <li>Node.js</li>
+              <li>Rule-based filtering</li>
+              <li>Document automation (DOCX &amp; PDF)</li>
+              <li>Automated QA</li>
+            </ul>
+            <p class="agent-label">Knowledge shown</p>
+            <p>H-1B selection and sponsorship evidence, OPT and STEM OPT rules, E-Verify, ATS-friendly resume format, and where an automated step must stop for a person.</p>
+          </li>
+          <li class="agent-card reveal">
+            <p class="agent-type">App</p>
+            <h3>GlucoTrack</h3>
+            <p class="agent-q">&ldquo;Can carb counting, glucose readings and meals live in one simple tool?&rdquo;</p>
+            <p>A calorie and carb tracker for Type 1 diabetes. It logs food and glucose, estimates a carb bolus, charts time in range and estimated A1c, tracks weight, saves recipes and favorite meals, and looks up foods and barcodes through the USDA and Open Food Facts databases. Everything stays in the browser. It is a tracking tool, not medical advice.</p>
+            <p class="agent-label">Skills shown</p>
+            <ul class="pill-list">
+              <li>JavaScript (ES modules)</li>
+              <li>SVG charts</li>
+              <li>REST APIs</li>
+              <li>Browser data storage</li>
+              <li>Modular app structure</li>
+            </ul>
+            <p class="agent-label">Knowledge shown</p>
+            <p>Carb and insulin basics, glucose time in range, mg/dL and mmol/L conversion, and keeping health data private by design.</p>
+          </li>
+          <li class="agent-card reveal">
+            <p class="agent-type">Workflow</p>
+            <h3>Role-targeted portfolio builder</h3>
+            <p class="agent-q">&ldquo;How do I show the same experience to a marketer, an ops lead and a strategist without changing the facts?&rdquo;</p>
+            <p>A workflow that turned this portfolio into versions for marketing, business operations, strategy and product marketing. It rewrites each page&rsquo;s results, tools and case studies for the role, keeps job titles and dates unchanged, and uses only my real numbers.</p>
+            <p class="agent-label">Skills shown</p>
+            <ul class="pill-list">
+              <li>Python scripting</li>
+              <li>HTML &amp; CSS</li>
+              <li>GitHub Pages deploys</li>
+              <li>Content QA</li>
+            </ul>
+            <p class="agent-label">Knowledge shown</p>
+            <p>How four different hiring managers read proof, how to position without inflating, and keeping every number traceable to its source.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section section-alt">
       <div class="container">
         <p class="kicker reveal">

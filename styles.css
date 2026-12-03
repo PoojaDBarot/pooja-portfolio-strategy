@@ -2398,3 +2398,8 @@ h3 { letter-spacing: -0.005em; }
   .site-header.is-scrolled { border-bottom-color: var(--color-border); }
   .site-header.is-scrolled::after { display: none; }
 }
+
+/* Claude Code projects */
+.agent-q { font-family: var(--font-heading); font-style: italic; color: var(--color-navy); }
+.agent-label { margin: var(--space-1) 0 0 !important; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-ink-muted); }
+.agent-card .pill-list { margin: 0; }
