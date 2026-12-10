@@ -122,3 +122,36 @@ if (siteHeader) {
   syncHeaderEdge();
   window.addEventListener("scroll", syncHeaderEdge, { passive: true });
 }
+
+// Analytics: GoatCounter (no cookies, no personal data). Local previews are ignored automatically.
+const GOATCOUNTER_URL = "https://poojabarot.goatcounter.com/count";
+const GOATCOUNTER_SCRIPT = "https://gc.zgo.at/count.js";
+const gcScript = document.createElement("script");
+gcScript.async = true;
+gcScript.dataset.goatcounter = GOATCOUNTER_URL;
+gcScript.src = GOATCOUNTER_SCRIPT;
+document.head.appendChild(gcScript);
+
+// Named events: resume/PDF downloads, contact clicks and outbound links, grouped by site folder
+const siteKey = window.location.pathname.split("/")[1] || "home";
+const trackEvent = (name, title) => {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: `${siteKey}/event/${name}`, title, event: true });
+  }
+};
+const getEventForLink = (link) => {
+  const href = link.getAttribute("href") || "";
+  if (href.startsWith("mailto:")) return ["email-click", "Email click"];
+  if (href.startsWith("tel:")) return ["phone-click", "Phone click"];
+  if (/\.pdf($|\?)/i.test(href)) return ["download", `Download: ${href.split("/").pop()}`];
+  if (link.hostname && link.hostname !== window.location.hostname) {
+    const name = link.hostname.includes("linkedin.com") ? "linkedin-click" : "outbound";
+    return [name, `${name}: ${link.hostname}`];
+  }
+  return null;
+};
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  const trackedEvent = link && getEventForLink(link);
+  if (trackedEvent) trackEvent(...trackedEvent);
+});
