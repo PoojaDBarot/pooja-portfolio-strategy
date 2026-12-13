@@ -44,13 +44,14 @@ revealTargets.forEach((target) => revealObserver.observe(target));
 const COUNT_UP_MS = 900;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function countUp(el, target) {
-  const { prefix, suffix } = el.dataset;
+function countUp(el, targets) {
+  const { prefix, suffix, joiner } = el.dataset;
   const start = performance.now();
   function tick(now) {
     const progress = Math.min((now - start) / COUNT_UP_MS, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+    const values = targets.map((target) => Math.round(target * eased));
+    el.textContent = `${prefix}${values.join(joiner)}${suffix}`;
     if (progress < 1) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -61,16 +62,20 @@ if (!prefersReducedMotion) {
     (entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        countUp(entry.target, Number(entry.target.dataset.count));
+        countUp(entry.target, JSON.parse(entry.target.dataset.counts));
         observer.unobserve(entry.target);
       });
     },
     { threshold: 0.6 }
   );
-  document.querySelectorAll(".stat dd, .proof-figure").forEach((figure) => {
-    const match = figure.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);
+  document.querySelectorAll(".stat dd, .proof-figure, .result-figure").forEach((figure) => {
+    const match = figure.textContent.trim().match(/^(\D*?)(\d+)(?:([\u2013-])(\d+))?(\D*)$/);
     if (!match) return;
-    [, figure.dataset.prefix, figure.dataset.count, figure.dataset.suffix] = match;
+    const [, prefix, first, joiner, second, suffix] = match;
+    figure.dataset.prefix = prefix;
+    figure.dataset.joiner = joiner || "";
+    figure.dataset.suffix = suffix;
+    figure.dataset.counts = JSON.stringify([first, second].filter(Boolean).map(Number));
     countObserver.observe(figure);
   });
 }
@@ -155,3 +160,24 @@ document.addEventListener("click", (event) => {
   const trackedEvent = link && getEventForLink(link);
   if (trackedEvent) trackEvent(...trackedEvent);
 });
+
+// Highlight the in-page nav link for the section currently in view
+const subnavLinks = document.querySelectorAll(".subnav a[href^='#']");
+if (subnavLinks.length && "IntersectionObserver" in window) {
+  const linkById = new Map();
+  subnavLinks.forEach((link) => linkById.set(link.getAttribute("href").slice(1), link));
+  const subnavObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        subnavLinks.forEach((link) => link.removeAttribute("aria-current"));
+        linkById.get(entry.target.id)?.setAttribute("aria-current", "true");
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" },
+  );
+  linkById.forEach((_link, id) => {
+    const section = document.getElementById(id);
+    if (section) subnavObserver.observe(section);
+  });
+}

@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=63" />
 </head>
-<body>
+<body class="is-inner">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -43,14 +43,23 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
+    <section class="page-hero page-hero--photo">
+      <img class="page-hero-photo" src="assets/stock/hero-tools.webp" alt="" width="1800" height="640" fetchpriority="high" />
+      <div class="container page-hero-inner">
         <h1>Tools</h1>
         <p>The research and analysis stack I work in day to day, and what each tool was actually used for.</p>
       </div>
     </section>
 
-    <section class="section">
+    <nav class="subnav" aria-label="On this page">
+      <div class="container subnav-inner">
+        <span class="subnav-title">Tools</span>
+        <ul><li><a href="#toolbelt">Stack</a></li><li><a href="#ai-automation">AI</a></li><li><a href="#research-analytics">Research</a></li><li><a href="#outreach-go-to-market">Outreach</a></li><li><a href="#project-collaboration">Project</a></li><li><a href="#marketing-content">Marketing</a></li></ul>
+      </div>
+    </nav>
+
+
+    <section class="section" id="toolbelt">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">The Toolbelt</span>
@@ -60,6 +69,12 @@
           From dashboards to statistical models to AI-assisted research, here's what's actually
           in the stack.
         </p>
+
+        <ul class="tool-stats reveal">
+          <li><p class="proof-figure">18</p><p>tools across the stack</p></li>
+          <li><p class="proof-figure">5</p><p>categories of work</p></li>
+          <li><p class="proof-figure">2018</p><p>the year Canva became a daily tool</p></li>
+        </ul>
 
         <ul class="logo-wall reveal">
           <li class="logo-chip"><img src="assets/logos/tools/tableau.png" alt="Tableau" loading="lazy" /></li>
@@ -83,9 +98,14 @@
           <li class="logo-chip"><img src="assets/logos/tools/capcut.webp" alt="CapCut" loading="lazy" /></li>
         </ul>
 
-        <div class="toolbelt">
-          <div class="tool-category reveal">
-            <h3>AI &amp; Automation</h3>
+      </div>
+    </section>
+
+    <section class="section band-grey" id="ai-automation">
+      <div class="container">
+        <div class="tool-banner reveal"><img src="assets/stock/band-ai.webp" alt="" loading="lazy" /></div>
+        <p class="kicker reveal"><span class="kicker-label">01</span></p>
+        <h2 class="reveal">AI &amp; Automation</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><span class="tool-mono">n8n</span></div>
@@ -123,10 +143,14 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>Research &amp; Analytics</h3>
+    <section class="section" id="research-analytics">
+      <div class="container">
+        <div class="tool-banner reveal"><img src="assets/stock/band-analytics.webp" alt="" loading="lazy" /></div>
+        <p class="kicker reveal"><span class="kicker-label">02</span></p>
+        <h2 class="reveal">Research &amp; Analytics</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><span class="tool-mono">XL</span></div>
@@ -164,11 +188,14 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-
-          <div class="tool-category reveal">
-            <h3>Outreach &amp; Go-to-Market</h3>
+    <section class="section band-grey" id="outreach-go-to-market">
+      <div class="container">
+        <div class="tool-banner reveal"><img src="assets/stock/band-crm.webp" alt="" loading="lazy" /></div>
+        <p class="kicker reveal"><span class="kicker-label">03</span></p>
+        <h2 class="reveal">Outreach &amp; Go-to-Market</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><img src="assets/logos/tools/apollo.png" alt="" loading="lazy" /><img src="assets/logos/tools/lemlist.webp" alt="" loading="lazy" /></div>
@@ -178,10 +205,14 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>Project &amp; Collaboration</h3>
+    <section class="section" id="project-collaboration">
+      <div class="container">
+        <div class="tool-banner reveal"><img src="assets/stock/band-ops.webp" alt="" loading="lazy" /></div>
+        <p class="kicker reveal"><span class="kicker-label">04</span></p>
+        <h2 class="reveal">Project &amp; Collaboration</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><img src="assets/logos/tools/airtable.png" alt="" loading="lazy" /><img src="assets/logos/tools/wrike.png" alt="" loading="lazy" /></div>
@@ -205,10 +236,14 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>Marketing &amp; Content</h3>
+    <section class="section band-grey" id="marketing-content">
+      <div class="container">
+        <div class="tool-banner reveal"><img src="assets/stock/band-marketing.webp" alt="" loading="lazy" /></div>
+        <p class="kicker reveal"><span class="kicker-label">05</span></p>
+        <h2 class="reveal">Marketing &amp; Content</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><img src="assets/logos/tools/meta.png" alt="" loading="lazy" /><img src="assets/logos/tools/google-ads.jpg" alt="" loading="lazy" /></div>
@@ -239,23 +274,48 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <p>&copy; 2026 Pooja Barot</p>
-      <ul class="footer-links">
-        <li><a href="assets/resumes/Pooja-Barot-Resume-Strategy-GTM.pdf" download>Resume</a></li>
-        <li><a href="mailto:poobarot96@gmail.com">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/poojadbarot" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      </ul>
+  <footer class="site-footer site-footer--directory">
+    <div class="container">
+      <nav class="footer-directory" aria-label="Site directory">
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="tools.html">Tools</a></li>
+            <li><a href="education.html">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Case studies</h2>
+          <ul>
+            <li><a href="project-europelab.html">EuropeLab pipeline</a></li>
+            <li><a href="project-hexafort.html">Hexafort go-to-market</a></li>
+            <li><a href="project-festival.html">Echoes of Earth</a></li>
+            <li><a href="project-asu.html">ASU content operations</a></li>
+            <li><a href="project-automation.html">Personal AI automation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Connect</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="mailto:poobarot96@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/poojadbarot" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="assets/resumes/Pooja-Barot-Resume-Strategy-GTM.pdf" download>Resume</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p class="footer-legal">&copy; 2026 Pooja Barot &middot; Arlington, VA &middot; Open to relocation across the US</p>
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
