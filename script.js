@@ -181,3 +181,33 @@ if (subnavLinks.length && "IntersectionObserver" in window) {
     if (section) subnavObserver.observe(section);
   });
 }
+
+// Someday board: open the full board in a dialog
+(() => {
+  const dialog = document.getElementById("somedayDialog");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  document.querySelectorAll("[data-someday-open]").forEach((button) => {
+    button.addEventListener("click", () => dialog.showModal());
+  });
+  dialog.querySelector("[data-someday-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
+
+// Skills ticker: let anyone pause the scrolling text
+(() => {
+  const ticker = document.querySelector(".skill-ticker");
+  if (!ticker) return;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "ticker-toggle";
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.textContent = "Pause";
+  toggle.addEventListener("click", () => {
+    const isPaused = ticker.classList.toggle("is-paused");
+    toggle.setAttribute("aria-pressed", String(isPaused));
+    toggle.textContent = isPaused ? "Play" : "Pause";
+  });
+  ticker.appendChild(toggle);
+})();
